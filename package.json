@@ -1,0 +1,21 @@
+{
+  "name": "uca-universal-command-api",
+  "version": "1.0.0",
+  "description": "Local command API for opening desktop apps",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "cli": "node cli/cli.js",
+    "api": "node api/server.js",
+    "test": "node --test",
+    "test:ci": "node --test",
+    "check": "npm run test:ci"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.22.3"
+  },
+  "license": "MIT"
+}

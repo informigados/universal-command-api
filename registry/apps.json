@@ -1,0 +1,24 @@
+{
+  "notepad": {
+    "aliases": [
+      "bloco de notas",
+      "bloc de notas",
+      "editor de texto",
+      "text editor"
+    ],
+    "windows": { "file": "notepad.exe", "args": [] },
+    "linux": { "file": "gedit", "args": [] },
+    "mac": { "file": "open", "args": ["-a", "TextEdit"] }
+  },
+  "browser": {
+    "aliases": [
+      "navegador",
+      "navegador web",
+      "browser",
+      "internet"
+    ],
+    "windows": { "file": "rundll32.exe", "args": ["url.dll,FileProtocolHandler", "https://google.com"] },
+    "linux": { "file": "xdg-open", "args": ["https://google.com"] },
+    "mac": { "file": "open", "args": ["https://google.com"] }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "open_app": [
+    "open {app}",
+    "start {app}",
+    "launch {app}",
+    "abra {app}",
+    "abre {app}",
+    "abre el {app}",
+    "abrir {app}",
+    "iniciar {app}",
+    "abrir aplicacion {app}",
+    "iniciar aplicacion {app}",
+    "abrir aplicación {app}",
+    "iniciar aplicación {app}"
+  ]
+}
