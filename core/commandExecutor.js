@@ -3,6 +3,7 @@ import { execute as executeWindows } from "../adapters/windows.js";
 import { execute as executeLinux } from "../adapters/linux.js";
 import { execute as executeMac } from "../adapters/mac.js";
 import { getSystem } from "./systemDetector.js";
+import { listDirectory, searchFile } from "./directoryCommands.js";
 import { normalizeWhitespace, validateAppParam } from "./securityPolicy.js";
 
 const require = createRequire(import.meta.url);
@@ -60,6 +61,16 @@ export async function executeCommand(intentData, options = {}) {
       ok: false,
       error: "UNKNOWN_INTENT"
     };
+  }
+
+  if (intentData.intent === "list_directory") {
+    const workspaceRoot = options.workspaceRoot ?? process.env.UCA_WORKSPACE_ROOT;
+    return listDirectory(intentData.params?.path, workspaceRoot, system);
+  }
+
+  if (intentData.intent === "search_file") {
+    const workspaceRoot = options.workspaceRoot ?? process.env.UCA_WORKSPACE_ROOT;
+    return searchFile(intentData.params?.name, workspaceRoot, system);
   }
 
   if (intentData.intent !== "open_app") {

@@ -39,3 +39,21 @@ export function validateAppParam(value) {
 
   return APP_PARAM_PATTERN.test(normalized);
 }
+
+export function validateDirectoryParam(value) {
+  if (value === ".") {
+    return true;
+  }
+
+  if (typeof value !== "string" || value.length > MAX_INPUT_LENGTH ||
+      /[<>:"|?*\u0000-\u001f]/u.test(value)) {
+    return false;
+  }
+
+  return value.split(/[\\/]/).every((part) => part.length > 0 && !/[. ]$/.test(part));
+}
+
+export function validateSearchParam(value) {
+  return typeof value === "string" && Boolean(value.trim()) &&
+    value.length <= MAX_INPUT_LENGTH && !/[\\/\u0000-\u001f]/u.test(value);
+}

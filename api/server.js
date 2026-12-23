@@ -68,6 +68,7 @@ export function createApp({ executeText = execute } = {}) {
     }
 
     if (result.ok) {
+      const { ok, ...details } = result;
       const latencyMs = Date.now() - req.startedAt;
       logInfo("command_executed", {
         requestId,
@@ -78,14 +79,9 @@ export function createApp({ executeText = execute } = {}) {
       });
 
       res.status(200).json({
-        ok: true,
+        ok,
         requestId,
-        result: {
-          intent: result.intent,
-          system: result.system,
-          app: result.app,
-          command: result.command
-        }
+        result: details
       });
       return;
     }

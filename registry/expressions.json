@@ -12,5 +12,20 @@
     "iniciar aplicacion {app}",
     "abrir aplicación {app}",
     "iniciar aplicación {app}"
+  ],
+  "list_directory": [
+    "list directory {path}",
+    "listar pasta {path}",
+    "listar diretório {path}",
+    "listar diretorio {path}",
+    "listar carpeta {path}",
+    "listar directorio {path}"
+  ],
+  "search_file": [
+    "search file {name}",
+    "find file {name}",
+    "buscar arquivo {name}",
+    "procurar arquivo {name}",
+    "buscar archivo {name}"
   ]
 }

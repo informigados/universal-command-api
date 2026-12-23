@@ -1,5 +1,7 @@
 import { createRequire } from "module";
-import { normalizeWhitespace, validateAppParam } from "./securityPolicy.js";
+import {
+  normalizeWhitespace, validateAppParam, validateDirectoryParam, validateSearchParam
+} from "./securityPolicy.js";
 
 const require = createRequire(import.meta.url);
 const commands = require("../registry/commands.json");
@@ -34,9 +36,11 @@ export function resolveIntent(parsedCommand) {
       };
     }
 
-    const normalizedValue = normalizeWhitespace(value).toLowerCase();
+    const normalizedValue = paramName === "app" ? normalizeWhitespace(value).toLowerCase() : value;
 
-    if (paramName === "app" && !validateAppParam(normalizedValue)) {
+    if ((paramName === "app" && !validateAppParam(normalizedValue)) ||
+        (paramName === "path" && !validateDirectoryParam(normalizedValue)) ||
+        (paramName === "name" && !validateSearchParam(normalizedValue))) {
       return {
         ok: false,
         error: "INVALID_PARAMS"

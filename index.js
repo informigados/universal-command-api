@@ -14,7 +14,7 @@ export async function execute(text, options = {}) {
   }
 
   try {
-    const parsed = parseCommand(validation.text);
+    const parsed = parseCommand(text);
     const resolved = resolveIntent(parsed);
 
     if (!resolved.ok) {

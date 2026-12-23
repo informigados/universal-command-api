@@ -2,5 +2,13 @@
   "open_app": {
     "params": ["app"],
     "description": "Open an application by canonical app key"
+  },
+  "list_directory": {
+    "params": ["path"],
+    "description": "List immediate entries in a directory inside the configured workspace"
+  },
+  "search_file": {
+    "params": ["name"],
+    "description": "Find files by a literal name fragment inside the configured workspace"
   }
 }

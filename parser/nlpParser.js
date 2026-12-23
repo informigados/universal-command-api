@@ -49,11 +49,10 @@ export function parseCommand(text) {
     return null;
   }
 
-  const normalized = validation.text.toLowerCase();
-
   for (const entry of compiledExpressions) {
+    const input = entry.intent === "open_app" ? validation.text.toLowerCase() : text.trim();
     for (const pattern of entry.patterns) {
-      const match = normalized.match(pattern.regex);
+      const match = input.match(pattern.regex);
 
       if (!match) {
         continue;
@@ -62,7 +61,8 @@ export function parseCommand(text) {
       const params = {};
 
       pattern.keys.forEach((key, index) => {
-        params[key] = match[index + 1].trim().toLowerCase();
+        const value = match[index + 1];
+        params[key] = key === "app" ? value.trim().toLowerCase() : value;
       });
 
       return {

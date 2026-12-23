@@ -1,7 +1,7 @@
 {
   "name": "uca-universal-command-api",
-  "version": "1.0.0",
-  "description": "Local command API for opening desktop apps",
+  "version": "1.1.0",
+  "description": "Local command API for desktop apps and workspace files",
   "type": "module",
   "main": "index.js",
   "scripts": {
