@@ -68,6 +68,17 @@ The HTTP server writes structured JSON logs to the console by default. Enable fi
 
 Run `npm run check` to execute the test suite. See the [contribution guide](CONTRIBUTING.md) for reporting issues and opening pull requests.
 
+## 📝 Changelog
+
+### 2026-12-23 (1.0.0)
+
+- Initial release.
+
+## 👥 Authors
+
+- [Alex Brito](https://github.com/alexbritodev)
+- [INformigados](https://github.com/informigados)
+
 ## 📄 License
 
-[MIT](LICENSE)
+This project is licensed under the [MIT License](LICENSE).
